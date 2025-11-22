@@ -1,12 +1,11 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState, useEffect } from 'react';
 import { getAIDiagnosis } from '@/app/actions';
 import type { DiagnosisState } from '@/lib/types';
 import { DiagnosisForm } from '@/components/diagnosis-form';
 import { DiagnosisResult } from '@/components/diagnosis-result';
 import Header from '@/components/header';
-import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 const initialState: DiagnosisState = {
@@ -15,7 +14,7 @@ const initialState: DiagnosisState = {
 };
 
 export default function Home() {
-  const [state, formAction] = useFormState(getAIDiagnosis, initialState);
+  const [state, formAction] = useActionState(getAIDiagnosis, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
